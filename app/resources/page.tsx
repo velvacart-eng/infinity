@@ -6,6 +6,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { CTAButton } from "@/components/cta-button";
 import { FadeIn, StaggerContainer, StaggerItem, ScaleOnHover } from "@/components/motion-wrapper";
 import { createMetadata } from "@/lib/seo";
+import { articles } from "@/lib/articles-data";
 
 export const metadata = createMetadata({
   title: "Resources",
@@ -57,6 +58,39 @@ export default function ResourcesPage() {
         description="Practical information about business technology, IT services and digital operations."
         gradient
       />
+
+
+      <section className="py-12 md:py-16">
+        <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <FadeIn>
+            <SectionHeading
+              eyebrow="Latest Guides"
+              title="In-depth articles"
+              description="Long-form, practical guides written for business owners — no jargon, no fluff."
+            />
+          </FadeIn>
+          <StaggerContainer className="grid gap-5 md:grid-cols-2" staggerDelay={0.08}>
+            {articles.map((article) => (
+              <StaggerItem key={article.slug}>
+                <ScaleOnHover>
+                  <Link
+                    href={"/resources/" + article.slug}
+                    className="group block h-full rounded-3xl border border-border/60 bg-card p-7 transition-all duration-300 hover:border-primary/30 hover:bg-white hover:shadow-lg hover:shadow-primary/5"
+                  >
+                    <p className="text-xs font-bold uppercase tracking-wide text-primary">{article.category} · {article.readTime}</p>
+                    <h3 className="mt-3 text-h3 font-bold text-foreground">{article.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{article.excerpt}</p>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-primary transition-colors group-hover:text-brand-violet">
+                      Read article
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </span>
+                  </Link>
+                </ScaleOnHover>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        </div>
+      </section>
 
       <section className="py-12 md:py-16">
         <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

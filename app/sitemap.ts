@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { businessInfo } from "@/lib/config";
 import { services } from "@/lib/services-data";
 import { landingPages } from "@/lib/landing-pages-data";
+import { articles } from "@/lib/articles-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
@@ -37,6 +38,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "/" ? 1 : 0.8,
   }));
 
+  const articlePages = articles.map((article) => ({
+    url: `${businessInfo.siteUrl}/resources/${article.slug}`,
+    lastModified: new Date(article.date),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
   const servicePages = services.map((service) => ({
     url: `${businessInfo.siteUrl}/services/${service.slug}`,
     lastModified: new Date(),
@@ -53,5 +61,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     }));
 
-  return [...pages, ...servicePages, ...landingPageRoutes];
+  return [...pages, ...servicePages, ...landingPageRoutes, ...articlePages];
 }
