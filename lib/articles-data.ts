@@ -21,6 +21,126 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: "how-much-does-it-support-cost-small-business",
+    title: "How Much Does IT Support Cost for a Small Business? Real 2026 Numbers",
+    excerpt:
+      "Break-fix hourly rates, managed services per-user pricing, and the hidden costs nobody puts on the invoice. What small businesses actually pay for IT in 2026 — and how to tell a fair quote from a padded one.",
+    description:
+      "Real IT support pricing for small businesses in 2026: break-fix hourly rates vs managed services per-user costs, what drives the price up, hidden costs, and how to evaluate quotes honestly.",
+    keywords: [
+      "how much does IT support cost",
+      "small business IT support cost",
+      "managed IT services pricing",
+      "IT support hourly rate",
+      "outsourced IT cost",
+    ],
+    category: "IT Support",
+    date: "2026-12-23",
+    readTime: "10 min read",
+    sections: [
+      {
+        heading: "The question I hear in the first five minutes of every call",
+        paragraphs: [
+          "A few weeks ago, the owner of a twelve-person accounting firm called me with a problem he'd been putting off for a year. His office manager was spending Friday afternoons fixing printers. His newest hire couldn't access the shared drive half the time. And every time something actually broke, he paid a local technician $140 an hour to come fix it — usually two weeks after he needed it fixed.",
+          "'Before we do anything,' he said, 'I need to know: what should this actually cost?'",
+          "It's the right question, and it's almost impossible to get a straight answer to online. Most IT companies treat pricing like a state secret, because they'd rather explain it in a sales call where they control the conversation. So let me do the opposite. Here are the real numbers, the pricing models behind them, and the questions that tell you whether a quote is fair. You should know all of this before you talk to anyone — including us.",
+        ],
+      },
+      {
+        heading: "The two ways IT support is sold",
+        paragraphs: [
+          "Everything in small-business IT pricing reduces to two models, and understanding them matters more than any specific number.",
+          "The first is break-fix: something breaks, you call someone, they fix it, they bill you by the hour. In the US and Canada in 2026, break-fix rates for business work typically run $100 to $250 per hour, with $125-$175 the most common band for competent independent technicians, and higher rates in major metro areas. Simple jobs often carry a one-hour minimum. Emergency and after-hours work commands a premium — sometimes double.",
+          "The second is managed services: you pay a flat monthly fee per user or per device, and the provider keeps everything running — monitoring, patching, helpdesk, security, backups, the works. Typical managed-services pricing for small businesses runs $100 to $250 per user per month, with the wide range depending on what's included. Some providers price per device instead — commonly $50-$150 per workstation and significantly more per server.",
+          "The break-fix model feels cheaper because there's no monthly bill. That's exactly the trap, and I'll show you the arithmetic in a moment.",
+        ],
+      },
+        {
+        heading: "What businesses actually pay — the honest ranges",
+        paragraphs: [
+          "For a business with 5-15 employees, which is where most of my conversations happen, here's what the market actually looks like in 2026.",
+          "On pure break-fix, most small offices end up calling a technician 2-6 times per month once you count the printer issues, the email problems, the workstation that won't boot, and the Wi-Fi that degrades mysteriously every afternoon. At 1-3 hours per visit, that's realistically $500 to $2,500 per month in reactive spending — but it doesn't arrive as a predictable bill. It arrives as surprise invoices in the worst possible weeks, which is why owners consistently underestimate what they spend.",
+          "On managed services, that same business typically pays $800 to $3,000 per month depending on user count and scope. More money on paper — except the fee usually includes the things break-fix never touches: continuous monitoring that catches failures before they happen, security patching, backup management, antivirus licensing, and a helpdesk your team can call without watching a clock.",
+          "The honest middle option many providers offer — including us — is a smaller monthly retainer covering maintenance and priority support, with a defined hourly rate for project work. For very small businesses, this often lands between $300 and $800 per month and covers the things that actually prevent disasters.",
+        ],
+        bullets: [
+          "Solo operator, light needs: $100-$400/month reactive or minimal retainer",
+          "5-15 employees: $800-$3,000/month managed, or $500-$2,500/month unpredictable break-fix",
+          "15-50 employees: $2,000-$7,500/month managed services is the typical band",
+          "In-house IT hire for comparison: $60,000-$90,000+ salary, plus benefits, plus coverage gaps when they're sick or on vacation",
+        ],
+      },
+      {
+        heading: "Why the range is so wide — the six cost drivers",
+        paragraphs: [
+          "Two identical-looking businesses can legitimately receive quotes that differ by thousands per month. Here's what actually moves the number.",
+          "First, user and device count — the obvious one. Every additional person means another email account, another workstation, another set of permissions, another person who clicks things.",
+          "Second, what you actually use. A business running everything in Microsoft 365 and cloud apps is dramatically cheaper to support than one with an on-premises server, legacy line-of-business software, and a phone system from 2011. Age of your equipment matters too — machines past five years old fail more often and support them costs more time.",
+          "Third, compliance requirements. If you handle medical data, payment cards, or serve enterprise clients with security questionnaires, support costs rise because the stakes and documentation requirements rise.",
+          "Fourth, response expectations. A guaranteed 15-minute response costs more than best-effort next-day. Fifth, whether security is genuinely included or sold as an add-on — this is the single biggest quote-comparison trap, and it deserves its own warning. Sixth, on-site versus remote. Pure remote support is cheaper; regular on-site presence costs more but sometimes genuinely matters, especially with older network equipment.",
+        ],
+      },
+      {
+        heading: "The hidden costs nobody puts on the invoice",
+        paragraphs: [
+          "The most expensive IT problems in a small business never appear on any invoice, which is exactly why they're easy to ignore.",
+          "Downtime is the big one. When your ten-person team can't work for half a day because the server died, you haven't just lost the repair cost — you've lost forty hours of payroll spent on people sitting idle, plus whatever revenue didn't happen. At even $30 per hour loaded cost per employee, one bad day outruns most monthly IT fees. Industry estimates for small-business downtime typically land between $137 and $427 per minute for the worst cases, but even a fraction of that dwarfs the support bill.",
+          "Then there's the amateur-tax: the office manager who spends five hours a week being accidental IT staff. You're already paying for IT support — you're paying it in the salary of someone hired to do a different job, in the work that doesn't get done while they Google error messages, and in the mistakes untrained hands inevitably make. When I ask owners to put a number on those hours, the conversation usually goes quiet for a moment.",
+          "And finally, security incidents. The average cost of a data breach for a small business is consistently reported in the tens of thousands — IBM's long-running study puts the figure for small organizations well into six figures once you include downtime, recovery, and lost business. Most small-business breaches I've seen traces of didn't start with sophisticated hackers. They started with an unpatched machine nobody was watching.",
+        ],
+      },
+      {
+        heading: "How to read a quote without getting played",
+        paragraphs: [
+          "When you're comparing providers, the monthly number is almost meaningless until you know what's inside it. These questions cut through every sales pitch.",
+          "Ask what's explicitly included: helpdesk hours, patching, monitoring, antivirus licensing, backup management, onboarding. Ask what's explicitly excluded — projects, moves, new equipment setup, after-hours. Ask whether there's a contract term and what happens when you leave; honest providers make leaving boring. Ask how many technicians cover how many clients, because a one-person operation selling twenty clients 'unlimited support' is selling you a queue.",
+          "And ask the question I consider the single best filter: 'What do you do proactively each month that I'd never notice?' A real managed-services provider answers instantly — patching reports, backup verification, security reviews. A break-fix shop rebranded as managed services hesitates, because their honest answer is 'we wait for you to call.'",
+          "One more filter, and it's free: any provider who can't explain their own pricing clearly in writing will not explain your problems clearly either. Communication quality during the quote is the best preview of communication quality during an outage.",
+        ],
+      },
+      {
+        heading: "What I'd actually recommend for most small businesses",
+        paragraphs: [
+          "After years of watching businesses at every stage of this, here's the honest framework.",
+          "If you have fewer than five people and simple needs — cloud email, a few laptops, a printer — you probably don't need full managed services yet. You need a setup done correctly once, security basics in place, backups that actually restore, and someone reliable to call. That's a small retainer or a break-fix relationship with a provider you trust, plus good habits.",
+          "Somewhere between five and fifteen employees, the math flips. Enough people depend on working technology that downtime costs more than prevention, enough accounts exist that security hygiene can't be casual, and the amateur-tax on your office manager exceeds what proper support costs. This is where managed services stops being overhead and starts being the cheaper option — usually the month you do honest arithmetic on what you're already spending invisibly.",
+          "Whatever size you are: don't choose on price alone. In this industry, the cheapest quote is expensive in ways you'll discover during your first real emergency. Choose the provider whose answers are specific, whose pricing is in writing, and who treats your questions before the sale as a preview of how they'll treat your problems after it.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Is managed IT support worth it for a very small business?",
+        answer:
+          "Usually not in full form under about five employees — but some form of professional support still is. A correctly configured setup, real backups, security basics, and a reliable expert on call typically costs far less than the downtime and amateur-hours most tiny businesses quietly absorb. The threshold where full managed services wins on pure arithmetic usually arrives between five and fifteen employees.",
+      },
+      {
+        question: "Why do IT support quotes vary so much between providers?",
+        answer:
+          "Because the word 'support' covers radically different scopes. One quote may include security licensing, backup management, monitoring, and unlimited helpdesk while another covers only reactive troubleshooting. Compare inclusion lists line by line before comparing prices — the cheapest monthly number is very often the most expensive real-world outcome.",
+      },
+      {
+        question: "What should be included in a managed IT services package?",
+        answer:
+          "At minimum: continuous monitoring, security patching, helpdesk support, antivirus/endpoint protection, and backup management with verified restores. Better packages add email security, user onboarding/offboarding, and periodic strategic reviews. If antivirus or backups are priced as add-ons, factor that into the real cost before comparing.",
+      },
+      {
+        question: "Is it cheaper to hire an IT person instead of outsourcing?",
+        answer:
+          "Rarely below 40-60 employees. A single competent hire costs $60,000-$90,000+ in salary plus benefits, works limited hours, takes vacations, and can't be expert in everything from networking to security to cloud email. Outsourced support gives small businesses a whole team's coverage for a fraction of one salary. The crossover point where in-house starts winning typically arrives when the team is large enough to keep one person fully busy.",
+      },
+      {
+        question: "How do I know if my current IT spending is too high?",
+        answer:
+          "Add up the invisible parts: reactive repair invoices over twelve months, the weekly hours your staff spends on tech problems multiplied by their loaded hourly cost, and any downtime incidents priced in lost work hours. Most owners who do this arithmetic honestly discover they're already spending managed-services money — they're just spending it reactively and getting less for it.",
+      },
+    ],
+    bottomLine:
+      "Small-business IT support in 2026 realistically costs $100-$250 per user per month fully managed, $100-$250 per hour break-fix, or $300-$800 per month for a right-sized retainer — but the honest number only matters against what you're already paying invisibly in downtime, staff hours, and risk. Compare scopes, not prices, and choose whoever explains themselves best in writing.",
+    relatedService: { label: "Explore managed IT support", href: "/services/it-management" },
+  },
+
+  {
     slug: "business-email-vs-free-email",
     title: "Why Your Business Email Shouldn't End in @gmail.com",
     excerpt:
