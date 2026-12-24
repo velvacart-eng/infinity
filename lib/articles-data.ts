@@ -13,6 +13,7 @@ export interface Article {
   category: string;
   date: string;
   readTime: string;
+  image?: string;
   sections: ArticleSection[];
   faq: { question: string; answer: string }[];
   bottomLine: string;
@@ -325,5 +326,121 @@ export const articles: Article[] = [
     bottomLine:
       "Small businesses get attacked because they are easy, not because they are important. MFA on email, tested backups, prompt updates, email authentication, and a password manager close nearly every door that opportunistic attacks use — for less than a utility bill. Do those five before anything else, and you are no longer the easy target.",
     relatedService: { label: "Explore security & continuity services", href: "/services/cybersecurity" },
+  },
+  {
+    slug: "microsoft-365-vs-google-workspace-small-business",
+    title: "Microsoft 365 vs Google Workspace for Small Business: Honest 2026 Comparison",
+    excerpt: "Real prices, real trade-offs, and the decision framework I use with actual clients. Microsoft 365 vs Google Workspace for small business isn't about which suite is better — it's about which mistakes you can afford.",
+    description: "Microsoft 365 vs Google Workspace for small business compared honestly: 2026 prices, desktop apps, offline access, email, storage, security, migration costs, and which suite fits which team.",
+    keywords: [
+      "microsoft 365 vs google workspace small business",
+      "microsoft 365 vs google workspace",
+      "google workspace vs microsoft 365",
+      "best email and office suite for small business",
+      "microsoft 365 business pricing",
+      "google workspace pricing"
+    ],
+    category: "Cloud & Email",
+    date: "2026-12-24",
+    readTime: "10 min read",
+    image: "/images/resources/microsoft-365-vs-google-workspace-small-business.jpg",
+    sections: [
+      {
+        heading: "The spreadsheet that made the decision for everyone",
+        paragraphs: [
+          "Last spring, a nine-person professional services firm asked me to settle their Microsoft 365 vs Google Workspace for small business argument. Half the team wanted Google Workspace because it felt simple. The other half wanted Microsoft 365 because that's what they'd always used. The owner just wanted the arguing to stop — and, ideally, to stop paying for both a patchwork of personal accounts and random file-sharing tools.",
+          "The decision took twenty minutes, but not because I have a favorite. I asked them to open the ten files their business would die without. File number three was an estimating workbook with nested macros, custom buttons, and fifteen years of pricing logic baked into it. Everyone in the room went quiet. That workbook wouldn't survive the move to Google Sheets. Decision made.",
+          "That's how Microsoft 365 vs Google Workspace for small business should be decided: not by brand loyalty, not by which logo feels modern, and definitely not by whichever salesperson calls first. The right answer depends on how your team actually works, what your files contain, and how much disruption you can absorb. I've migrated businesses in both directions. Both suites are genuinely good. Both can also be the wrong choice in expensive ways."
+        ]
+      },
+      {
+        heading: "Microsoft 365 vs Google Workspace for small business pricing: the real numbers",
+        paragraphs: [
+          "Let's start with money, because the published pricing is confusing enough to make grown adults swear. These are US list prices I verified against the vendors' own pages in December 2026, before tax and promotional discounts. Canada pricing differs, and annual commitments cost less than month-to-month flexibility.",
+          "Microsoft 365 Business Basic is $7 per user per month on an annual commitment. It includes custom business email, Teams, and 1 TB of OneDrive storage per user — but only the web and mobile versions of Word, Excel, PowerPoint, and Outlook. Business Standard, the plan most small offices actually need, is $14 per user monthly and adds the real desktop applications. Business Premium is $22 and layers on serious security and device management. Microsoft also sells Copilot-included variants at higher prices, which makes comparison shopping messy because the most visible banner price often isn't the tier you expected.",
+          "Google Workspace Business Starter is also $7 per user monthly on an annual plan, with Business Standard at $14 and Business Plus at $22. The flexible month-to-month versions cost more: $8.40, $16.80, and $26.40 respectively. Google's major difference is storage: Starter includes only 30 GB pooled per person, Standard jumps to 2 TB, and Plus reaches 5 TB.",
+          "For a ten-person business, that means the mainstream comparison is brutally close: about $1,680 per year for either Microsoft Business Standard or Google Business Standard. So no, price alone won't settle this. Anyone who tells you one suite is dramatically cheaper usually isn't comparing equivalent tiers."
+        ],
+        bullets: [
+          "Microsoft Business Basic: $7/user/month annually — no desktop Office apps",
+          "Microsoft Business Standard: $14/user/month annually — desktop apps included",
+          "Microsoft Business Premium: $22/user/month annually — adds advanced security and device control",
+          "Google Business Starter: $7/user/month annually — only 30 GB pooled storage",
+          "Google Business Standard: $14/user/month annually — 2 TB pooled storage",
+          "Google Business Plus: $22/user/month annually — 5 TB pooled storage and stronger controls"
+        ]
+      },
+      {
+        heading: "How your team works matters more than the feature list",
+        paragraphs: [
+          "Google Workspace was born in the browser, and it still feels like it. Docs, Sheets, and Slides assume several people may be inside the same file at once. Sharing is a link. Comments are immediate. Version history is built into the normal flow rather than feeling like a separate feature. For teams that write proposals together, maintain simple operational spreadsheets, or hate attachment chaos, it's wonderfully calm.",
+          "Microsoft 365 comes from the opposite direction. Word, Excel, and PowerPoint were deep desktop programs long before they became collaborative web apps. Microsoft has closed much of the collaboration gap — co-authoring works well now — but the mental model is still more file-centric: OneDrive for personal work, SharePoint for company files, Teams for conversation, Outlook for mail. Powerful? Absolutely. Simple? Not always. I've seen small teams create three overlapping places for the same document because nobody explained the difference between Teams files and SharePoint libraries.",
+          "My honest criticism cuts both ways. Google's simplicity becomes limitation when work gets complicated. Microsoft's power becomes clutter when nobody designs the structure. Neither suite fixes unclear habits; it merely gives those habits a new home."
+        ]
+      },
+      {
+        heading: "Excel files, macros, and offline work: where idealism meets reality",
+        paragraphs: [
+          "If your business lives in ordinary documents and simple spreadsheets, either platform will serve you. If it lives in complex Excel workbooks, the conversation changes fast. Google Sheets can open many Excel files, but Excel macros don't transfer magically. Power Query workflows, advanced pivot models, and obscure add-ins can break or require rebuilding. I've watched owners wave this off during planning and then discover, after migration, that the monthly reporting workbook — the one only the office manager understands — is effectively dead.",
+          "This is why I insist on a file audit before anyone argues about interfaces. Open the files that matter. Test the ugliest spreadsheet, the proposal template with careful formatting, the document clients send back with tracked changes. Ten real files will tell you more than a hundred comparison checkboxes.",
+          "Offline work is the second reality check. Microsoft Business Standard and Premium include installed desktop applications that work without internet and sync later through OneDrive. Google does offer offline editing for Docs, Sheets, and Slides, but it has to be enabled in advance, requires Chrome or Edge plus the offline extension, and generally saves recent or specifically marked files. That's fine for occasional travel. It's not the same as a full desktop suite for staff who work in basements, job sites, aircraft, or rural areas with unreliable connections."
+        ]
+      },
+      {
+        heading: "Email, calendars, and storage: similar promises, different shape",
+        paragraphs: [
+          "Both platforms solve the credibility problem of business email on your own domain, and both are enormous upgrades over free webmail. If you're still using a personal address for client work, read why your [business email shouldn't end in @gmail.com](/resources/business-email-vs-free-email) before worrying about anything else in this article.",
+          "The day-to-day difference is mostly preference. Gmail is fast, search-driven, and familiar to anyone who has used consumer Gmail. Outlook is structured, folder-friendly, and deeply tied to calendars, contacts, and desktop workflows. Gmail's spam filtering is excellent. Exchange Online's calendar and shared mailbox capabilities are excellent. Anyone claiming one is universally better is selling something.",
+          "Storage is more interesting. Microsoft gives each user a 100 GB primary mailbox and 1 TB of OneDrive storage on the mainstream business plans, with SharePoint storage for shared company files. Google pools storage across the organization: 30 GB per user on Starter, 2 TB on Standard, 5 TB on Plus. Pooled storage is great when two designers use masses of data and eight other people use almost none. It's painful when everyone assumes 30 GB means unlimited and the shared pool quietly fills with video exports and old phone backups. The right answer depends less on the number than on who creates large files in your business."
+        ]
+      },
+      {
+        heading: "Security and administration: simple versus deep",
+        paragraphs: [
+          "Google's Admin console is genuinely easier for a small business owner to understand. Adding users, resetting passwords, managing groups, and enforcing basic security controls feel straightforward. That matters. A security setting you understand is more valuable than a sophisticated setting nobody configured.",
+          "Microsoft's advantage arrives when devices enter the picture. Business Premium includes Microsoft Intune Plan 1, Defender for Business, Defender for Office 365 Plan 1, and Microsoft Entra ID P1. In plain English: you can manage company laptops, enforce encryption, control sign-ins, protect against phishing and malware, and wipe company data if a device disappears. For a Windows-heavy business with client data scattered across laptops, that's a serious argument — not a checkbox.",
+          "But don't let either platform create false confidence. MFA still has to be enforced. Backups still need to exist separately from sync. Staff still need the habit of verifying unexpected payment requests. If you haven't done those fundamentals, start with these [small business cybersecurity basics](/resources/small-business-cybersecurity-basics) before debating admin consoles."
+        ]
+      },
+      {
+        heading: "Migration is the cost nobody puts in the comparison chart",
+        paragraphs: [
+          "The subscription is rarely the expensive part. Migration is. Moving email means DNS records, mailbox exports, shared calendars, aliases, distribution groups, mobile phones, signatures, and the owner who absolutely cannot lose Tuesday morning. Moving files is worse: folder permissions, naming conventions, shortcuts, duplicated versions, and the shared drive structure that evolved like a coral reef for a decade.",
+          "A small migration can be smooth when it's planned. A rushed one is miserable even when the destination platform is perfect. I typically want a pilot group, a written cutover plan, a quiet weekend for mail routing changes, and a rollback decision made before anyone touches DNS. This is also where professional help pays for itself: not because clicking through a wizard is hard, but because knowing what the wizard isn't telling you comes from scars. If you're evaluating a move as part of a broader cleanup, our [business email services](/services/business-email) and [cloud services](/services/cloud-services) are built around exactly that kind of migration planning.",
+          "One more warning: don't casually run both suites forever. Sometimes a short overlap is necessary, but permanent duplication doubles cost and splits memory. Files end up in two places. Nobody knows which calendar is authoritative. Decide, migrate, finish. The businesses that suffer most aren't the ones that chose the wrong suite — they're the ones that never finished choosing."
+        ]
+      },
+      {
+        heading: "Which one I recommend, depending on the business",
+        paragraphs: [
+          "Choose Microsoft 365 if your team depends on desktop Excel, complex Word documents, PowerPoint presentations, Outlook workflows, Windows laptops, industry software built around Office files, or strong centralized device control. For most established professional services firms, construction offices, accountants, legal-adjacent businesses, and operations teams, Microsoft 365 Business Standard is the safer default. If company devices hold sensitive data, Business Premium deserves a serious look rather than treating security as an afterthought.",
+          "Choose Google Workspace if your team is browser-first, collaboration-heavy, allergic to complicated admin panels, and built around simple documents rather than intricate spreadsheets. Startups, creative teams, distributed service businesses, and owners who value speed over deep control often love it. Just don't choose Starter blindly for a file-heavy company; that 30 GB pooled tier fills faster than people expect.",
+          "And if you're still stuck, run the test I used with that nine-person firm: gather the ten files your business can't function without, the five workflows that repeat every week, and the three people who would complain loudest during a bad migration. Those artifacts tell the truth. Feature pages don't."
+        ]
+      }
+    ],
+    faq: [
+      {
+        question: "Is Microsoft 365 or Google Workspace better for a small business?",
+        answer: "Neither is universally better. Microsoft 365 is usually safer for businesses dependent on desktop Office apps, complex Excel files, Windows device management, or Outlook-centric workflows. Google Workspace is often better for browser-first teams that collaborate heavily in simple documents and want simpler administration. The correct choice comes from your files and workflows, not brand preference."
+      },
+      {
+        question: "Which is cheaper, Microsoft 365 or Google Workspace?",
+        answer: "At the mainstream small-business tiers, they're nearly identical in the US: both have widely used plans around $7 and $14 per user monthly with annual commitments, plus $22 higher tiers. Google charges more for flexible month-to-month billing. Microsoft sells Copilot-included variants at higher prices. Real cost differences usually come from migration, training, storage needs, and security requirements rather than the subscription line itself."
+      },
+      {
+        question: "Can Google Workspace fully replace Microsoft Office?",
+        answer: "For simple documents, spreadsheets, presentations, and browser-based collaboration, yes. For complex Excel macros, advanced spreadsheet models, intricate Word formatting, and businesses whose clients exchange heavy Office files, often no. Test your most important real files before assuming compatibility."
+      },
+      {
+        question: "Can I switch from Google Workspace to Microsoft 365 or the other way around?",
+        answer: "Yes. Email, calendars, contacts, and files can migrate in either direction, but the quality of the migration depends on planning. Shared mailboxes, permissions, file structure, and user habits need more attention than the raw copying process. A pilot group and a planned cutover prevent most disasters."
+      }
+    ],
+    bottomLine: "Microsoft 365 and Google Workspace cost almost the same for most small businesses, so choose based on work reality: Microsoft for desktop Office depth, Excel complexity, offline resilience, and Windows device control; Google for browser-first simplicity and fast collaboration. Audit your critical files, pilot the winner, and finish the migration instead of living in both worlds.",
+    relatedService: {
+      label: "Plan my email or cloud migration",
+      href: "/services/business-email"
+    }
   },
 ];

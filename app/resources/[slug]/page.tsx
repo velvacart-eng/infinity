@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock, Calendar } from "lucide-react";
 import { articles } from "@/lib/articles-data";
@@ -7,6 +9,22 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FAQ } from "@/components/faq";
 import { CTAButton } from "@/components/cta-button";
 import { businessInfo } from "@/lib/config";
+
+function renderInline(text: string) {
+  return text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, index) => {
+    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (!match) return <Fragment key={index}>{part}</Fragment>;
+    return (
+      <Link
+        key={index}
+        href={match[2]}
+        className="font-medium text-primary underline underline-offset-4 hover:text-brand-violet"
+      >
+        {match[1]}
+      </Link>
+    );
+  });
+}
 
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
@@ -21,6 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: article.description,
     path: `/resources/${article.slug}`,
     keywords: article.keywords,
+    image: article.image,
   });
 }
 
@@ -92,6 +111,19 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </div>
       </header>
 
+      {article.image && (
+        <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-2xl border border-border/60 bg-muted">
+          <Image
+            src={article.image}
+            alt={article.title}
+            fill
+            priority
+            sizes="(min-width: 768px) 768px, 100vw"
+            className="object-cover"
+          />
+        </div>
+      )}
+
       <div className="mt-10 space-y-10">
         {article.sections.map((section) => (
           <section key={section.heading}>
@@ -99,7 +131,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <div className="mt-4 space-y-4">
               {section.paragraphs.map((p, i) => (
                 <p key={i} className="leading-relaxed text-foreground/90">
-                  {p}
+                  {renderInline(p)}
                 </p>
               ))}
             </div>
@@ -107,7 +139,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <ul className="mt-4 list-disc space-y-2 pl-6 text-foreground/90">
                 {section.bullets.map((b, i) => (
                   <li key={i} className="leading-relaxed">
-                    {b}
+                    {renderInline(b)}
                   </li>
                 ))}
               </ul>

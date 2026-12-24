@@ -7,14 +7,17 @@ export function createMetadata({
   path,
   noIndex = false,
   keywords,
+  image,
 }: {
   title: string;
   description: string;
   path?: string;
   noIndex?: boolean;
   keywords?: string[];
+  image?: string;
 }): Metadata {
   const url = path ? `${businessInfo.siteUrl}${path}` : businessInfo.siteUrl;
+  const imageUrl = image ? new URL(image, businessInfo.siteUrl).toString() : undefined;
 
   return {
     // Brand suffix is applied by the title template in app/layout.tsx ("%s | Infinity Techiez")
@@ -32,11 +35,13 @@ export function createMetadata({
       siteName: siteConfig.name,
       locale: "en_US",
       type: "website",
+      images: imageUrl ? [{ url: imageUrl, alt: title }] : undefined,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: imageUrl ? [imageUrl] : undefined,
     },
     robots: noIndex
       ? {
