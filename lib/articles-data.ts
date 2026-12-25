@@ -443,4 +443,140 @@ export const articles: Article[] = [
       href: "/services/business-email"
     }
   },
+  {
+    slug: "business-email-not-receiving-emails",
+    title: "Business Email Not Receiving Emails? How to Find the Real Cause Fast",
+    excerpt: "When messages vanish, random guessing wastes hours. The practical diagnostic order I use for small businesses — bounce messages, mailbox rules, storage, MX records, domain status, sender authentication, and the mistakes that make email disappear.",
+    description: "Business email not receiving emails? Troubleshoot missing mail in the right order: bounce codes, webmail vs device tests, inbox rules, full storage, forwarding, MX records, expired domains, sender authentication, and admin logs.",
+    keywords: [
+      "business email not receiving emails",
+      "emails not arriving in business inbox",
+      "not receiving emails outlook",
+      "missing business emails",
+      "mx record email problem",
+      "business email troubleshooting"
+    ],
+    category: "Email",
+    date: "2026-12-25",
+    readTime: "11 min read",
+    image: "/images/resources/business-email-not-receiving-emails.jpg",
+    sections: [
+      {
+        heading: "The signed quote that never arrived",
+        paragraphs: [
+          "A contractor once told me he had lost a $17,000 job because the client 'never sent the signed quote.' The client swore she had sent it twice. He checked Outlook on his laptop again and again, refreshing the inbox as if repetition might shame the message into appearing. It wasn't there. By the time anyone looked properly, the client had assumed he wasn't interested and given the work to somebody else. It was the kind of loss hiding behind the panicked search: business email not receiving emails.",
+          "The email did exist. It had been delivered to his mailbox all along — then an old inbox rule, created years earlier by a departed employee, quietly moved every message containing the word 'quote' into a folder nobody opened. Ten minutes of structured troubleshooting would have found it. Instead, everyone argued for three days because each person was looking at a different piece of the problem.",
+          "That is the real danger when business email is not receiving emails: the visible symptom tells you almost nothing. Missing mail can be caused by your device, your mailbox settings, your domain records, the sender, the platform, or one forgotten rule. Treat them all as equally likely and you'll waste hours. Treat the problem like evidence, and the cause usually reveals itself quickly."
+        ]
+      },
+      {
+        heading: "Business email not receiving emails? Start with the evidence",
+        paragraphs: [
+          "Before changing anything, answer three questions. First, is one specific message missing, or has all incoming mail stopped? Second, is the problem happening for one person or everyone on the domain? Third, did the sender receive a bounce-back message? Those answers narrow the field faster than any settings menu.",
+          "The bounce-back — technically a non-delivery report, or NDR — is the closest thing email has to a witness statement. People delete them because they look intimidating, but the error text matters. A 550 5.1.1-style error often means the destination address could not be found, which can point to a typo, a missing mailbox, or routing that still directs mail somewhere old. A quota or storage error points somewhere completely different. Even 'message delayed' tells you the sending server is still trying rather than being rejected outright.",
+          "If there is no bounce, don't assume the sender is mistaken. Their server may believe the message was delivered. That usually means the mail reached your email platform and was then filtered, moved, forwarded, quarantined, or synchronized badly. In other words, no bounce doesn't mean no evidence. It means the evidence has moved closer to home.",
+          "Before anyone changes a setting, ask the sender for the exact time, recipient address, subject, and complete text of any error. Those four facts turn half of email mysteries into ordinary troubleshooting."
+        ],
+        bullets: [
+          "One message missing: suspect filtering, rules, junk mail, sender authentication, or a single-address issue",
+          "All mail missing for one person: suspect mailbox storage, account status, licensing, forwarding, or device sync",
+          "All mail missing for everyone: suspect domain expiration, DNS/MX records, tenant configuration, or a platform outage",
+          "Sender receives a bounce: start with the error code instead of touching random settings"
+        ]
+      },
+      {
+        heading: "Do the webmail test before blaming Outlook or your phone",
+        paragraphs: [
+          "The most useful test costs nothing and takes two minutes: sign in to the mailbox through the provider's web interface. If the missing email appears in webmail but not in Outlook, Apple Mail, or a phone app, your mailbox is receiving mail correctly. The problem is synchronization or the mail app. That distinction matters because reinstalling Office, recreating profiles, or resetting passwords won't fix a mailbox-level delivery problem — and those dramatic fixes create new problems while the original one keeps quietly working.",
+          "If the message is absent everywhere, including webmail, then you can stop blaming the laptop. Now you're dealing with mailbox rules, filtering, forwarding, routing, or the sender. This simple fork in the road is the first thing I check on support calls, and it saves an astonishing amount of flailing.",
+          "While you're there, search webmail for the sender and a distinctive subject word. Search everything, not just the inbox. Microsoft's own guidance points to rules, forwarding, junk settings, sorting, and focused inbox views because ordinary automation often files real mail exactly where nobody thinks to look."
+        ]
+      },
+      {
+        heading: "Rules, junk mail, forwarding, and blocked senders: the quiet culprits",
+        paragraphs: [
+          "Inbox rules are wonderful until they aren't. A rule created during a busy season can outlive the person who created it. I've found rules that filed invoices into obsolete folders, moved every message from a client domain into clutter, or stopped processing other rules after matching one harmless condition. Nobody remembers creating them, which is exactly why they survive for years.",
+          "Check the obvious places first, but check them slowly: Junk Email, Deleted Items, Archive, focused versus other inbox views, custom folders, blocked senders, safe senders, forwarding, and every active inbox rule. If mail is being forwarded, ask where copies are retained. A forwarding rule that sends mail to another address without keeping a copy can make your primary mailbox look broken while mail is actually escaping through the side door.",
+          "Blocked senders matter because they are easy to add accidentally on a phone. Microsoft's documentation says blocked mail goes to Junk Email, and junk is automatically removed after a period — wait long enough and the evidence disappears."
+        ]
+      },
+      {
+        heading: "When the mailbox is full, email doesn't queue politely",
+        paragraphs: [
+          "A full mailbox feels like a boring explanation, which is why people resist it. They want the answer to be sophisticated. But storage limits are brutal and simple: once the quota is exceeded, the mailbox may stop accepting new mail. Microsoft warns that messages sent while storage is full can bounce back to the sender and may not be recoverable afterward. There is no secret mailroom holding them patiently until you delete enough old newsletters.",
+          "The trap is that deleting messages is not always enough. Deleted Items usually still counts toward the quota until it is emptied, and large attachments in Sent Items count too. Microsoft 365 documentation describes user mailboxes up to 100 GB, but administrators can reduce quotas. Google Workspace storage is shared across services, so heavy Drive usage can squeeze mail depending on the plan.",
+          "Don't let mailboxes live near their limit. Storage pressure becomes urgent during tax season, proposal deadlines, or travel. If years of attachments live in active mailboxes, that is a records-management problem wearing an email costume."
+        ]
+      },
+      {
+        heading: "MX records and domain problems: when the internet sends your mail elsewhere",
+        paragraphs: [
+          "Every domain that receives email has MX records — mail exchange records in DNS. They tell the sending servers of the world where mail for your domain should go. Cloudflare's plain explanation is correct: the MX record directs email to a mail server, and lower priority numbers are preferred. If those records are wrong, missing, duplicated badly, or still pointing at an old provider, incoming mail can vanish before your mailbox ever has a chance to misbehave.",
+          "This is why rushed migrations are dangerous. Microsoft warns that changing the MX record routes all new mail for the domain, so every mailbox must exist first. Skip that preparation and senders can receive 'user not found' errors even though the address worked yesterday. DNS changes can appear within minutes or hours, but Microsoft still cautions that propagation may take up to 72 hours in some cases.",
+          "Domains fail for administrative reasons too: expired registrations, outdated renewal cards, suspended verification, or disabled hosting accounts. Google's Workspace troubleshooting flow explicitly includes those causes. A website may look intermittently alive because of caching while email collapses in public."
+        ]
+      },
+      {
+        heading: "Sometimes your business email isn't the problem — the sender is",
+        paragraphs: [
+          "It is deeply uncomfortable to tell a client, vendor, or customer that the failure may be on their side. But sometimes it's true. They mistyped the address. Their attachment exceeded a receiving limit. Their server is on a blocklist. Their domain authentication is broken. Their message was rejected because it looked too much like a phishing attempt. None of those problems can be fixed by reinstalling your Outlook.",
+          "Authentication matters. SPF, DKIM, and DMARC help receiving systems judge whether mail genuinely came from the sender's domain. A sender with broken authentication may pass sometimes and fail other times — especially when invoices are sent by an accounting platform that was never authorized properly.",
+          "The bounce message tells you which direction to investigate. Rejections naming SPF, DMARC, policy, spam, or reputation point toward sender trust. Rejections naming the recipient point toward your mailbox or routing. Silence after acceptance often means filtering or quarantine.",
+          "If both sides use business platforms, administrators have better evidence than end users. Microsoft 365 offers message tracing and delivery diagnostics; Google Workspace offers Email Log Search. These logs show whether a message was rejected, delivered, redirected, quarantined, or never reached the tenant."
+        ]
+      },
+      {
+        heading: "The 30-minute diagnostic order I use before touching DNS",
+        paragraphs: [
+          "When a business calls and says mail is missing, I don't start by editing DNS. I work through a narrow sequence designed to separate the layers without destroying evidence. The point is not merely to fix this message. It's to identify which system failed so the same failure doesn't keep returning with a different victim.",
+          "First, reproduce it with controlled external tests and exact timestamps. Second, check webmail. Third, inspect junk, rules, forwarding, blocked senders, storage, and account status. Fourth, collect any bounce. Fifth, check service health. Sixth, review the admin message trace or email log if you have access.",
+          "Only then inspect domain registration, DNS hosting, and MX records. That ordering is deliberate. DNS is powerful evidence but a dangerous first tool; editing it on a hunch can turn one missing invoice into a company-wide outage. I've seen people route mail back to providers they left years earlier."
+        ],
+        bullets: [
+          "Test with exact timestamps from at least one external sender",
+          "Compare webmail against Outlook and mobile before reinstalling anything",
+          "Inspect rules, junk, forwarding, blocked senders, storage, license, and account status",
+          "Collect the full non-delivery report rather than accepting a verbal summary",
+          "Check service health and admin mail logs before editing DNS",
+          "Verify domain registration and MX records only after the simpler layers are ruled out"
+        ]
+      },
+      {
+        heading: "How to stop the next missing email before it costs you money",
+        paragraphs: [
+          "Prevention starts with ownership. One person should know where DNS lives, which provider hosts mail, when the domain renews, and who has administrator access. Write it down somewhere safer than a sticky note. During an outage, access panic is half the incident.",
+          "Review forwarding rules and inbox rules a few times a year, especially after staff departures. Audit mailbox storage before it becomes urgent. Turn on multi-factor authentication for every account, because attackers who compromise mailboxes often create hidden forwarding rules before they do anything else. If that last sentence sounds dramatic, read our [small business cybersecurity basics](/resources/small-business-cybersecurity-basics). Mail-rule abuse is one of the oldest tricks in business email compromise.",
+          "It also helps to understand which platform you're actually running. Microsoft 365 and Google Workspace have different admin tools, storage models, and migration hazards. If you're still choosing between them, our [Microsoft 365 vs Google Workspace comparison](/resources/microsoft-365-vs-google-workspace-small-business) explains the practical trade-offs. If you're still using a free consumer address, fix that first; the credibility and control issues are bigger than any single missing message, and I explained why in [business email versus free email](/resources/business-email-vs-free-email).",
+          "And if you're reading this during an active outage, stop guessing after the first careful pass. Email touches DNS, identity, security, licensing, devices, and habits. The expensive part is rarely the repair; it's the downtime created while everyone tries unrelated fixes. Rather not deal with this yourself? Our [business email services](/services/business-email) cover diagnosis, migration, DNS, authentication, and ongoing management."
+        ]
+      }
+    ],
+    faq: [
+      {
+        question: "Why can I send email but not receive it?",
+        answer: "Sending and receiving use different parts of the email system. Outgoing mail can work while incoming mail fails because of MX records, full mailbox storage, a suspended account, forwarding, rules, or filtering. Test webmail first, collect any sender bounce-back, then inspect mailbox settings before touching DNS."
+      },
+      {
+        question: "Where do missing Outlook emails usually go?",
+        answer: "Usually not anywhere mysterious. They are often in Junk Email, Deleted Items, Archive, a custom folder created by a rule, the Other inbox view, or a forwarding destination. If they are absent from webmail entirely, then investigate delivery, storage, routing, or sender rejection instead of the Outlook app."
+      },
+      {
+        question: "Can wrong MX records stop all company email?",
+        answer: "Yes. MX records tell the internet where mail for your domain should be delivered. If they are missing, incorrect, or still pointing to an old provider, incoming mail can fail for everyone on that domain. DNS should be verified carefully because a wrong edit can also affect websites, verification, and email authentication."
+      },
+      {
+        question: "If the sender did not get a bounce-back, does that mean I received the email?",
+        answer: "Not necessarily. The sending server may have accepted and transmitted the message without generating an error, while your provider filtered, quarantined, redirected, or filed it after acceptance. Admin message traces or email logs are the best way to see what happened after the message reached your email platform."
+      },
+      {
+        question: "Should I recreate my Outlook profile when emails are missing?",
+        answer: "Only after checking webmail. If the messages appear in webmail but not Outlook, recreating the profile or repairing sync may help. If they are missing in webmail too, Outlook is not the cause, and recreating the profile will only consume time while the real delivery problem continues."
+      }
+    ],
+    bottomLine: "When business email stops receiving messages, don't start with reinstallations or DNS edits. Establish the evidence: who is affected, whether webmail receives mail, what the sender's bounce says, and whether rules, forwarding, storage, licensing, or domain records explain the gap. Most email outages become simple once you isolate the layer — and expensive when everyone fixes the wrong one confidently.",
+    relatedService: {
+      label: "Get business email help",
+      href: "/services/business-email"
+    }
+  },
 ];
