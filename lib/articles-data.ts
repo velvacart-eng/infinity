@@ -579,4 +579,132 @@ export const articles: Article[] = [
       href: "/services/business-email"
     }
   },
+  {
+    slug: "outlook-keeps-asking-for-password",
+    title: "Outlook Keeps Asking for Password? How to Fix the Loop for Good",
+    excerpt:
+      "When Outlook accepts the right password and asks again twenty minutes later, the problem usually isn't the password. Here's how to clear stale credentials, spot modern-authentication conflicts, and know when the real fault is inside Microsoft 365.",
+    description:
+      "Outlook keeps asking for a password? Learn the real causes behind repeated Microsoft 365 password prompts, how to clear cached credentials safely, when to recreate a profile, and when the problem is tenant-side.",
+    keywords: [
+      "outlook keeps asking for password",
+      "outlook password prompt loop",
+      "microsoft 365 outlook keeps asking for password",
+      "outlook repeatedly prompts for credentials",
+      "outlook modern authentication problem",
+    ],
+    category: "Email",
+    date: "2026-12-26",
+    readTime: "10 min read",
+    image: "/images/resources/outlook-keeps-asking-for-password.jpg",
+    sections: [
+      {
+        heading: "The password prompt that ate a Monday morning",
+        paragraphs: [
+          "At 8:12 on a Monday morning, the owner of a nine-person insurance agency sent me a screenshot with three words underneath: again, why? Outlook wanted her password. She typed it carefully. Outlook accepted it, synchronized for twenty minutes, then asked again. By 9:30, two other people in the office were trapped in the same loop.",
+          "The cause turned out to be wonderfully unglamorous. She had changed her Microsoft 365 password on Friday. Her desktop still had fragments of the old sign-in saved in Windows, one phone was using an outdated session, and Outlook was bouncing between old cached proof and new security requirements. Nobody had been hacked. Nothing dramatic had happened. That is exactly why it wasted half the morning.",
+          "When Outlook keeps asking for password entries that you know are correct, the answer is almost never to type the password harder. Outlook is telling you that one layer of your sign-in chain disagrees with another. The trick is finding which layer — without deleting half the machine in frustration.",
+        ],
+      },
+      {
+        heading: "Why Outlook keeps asking for password instead of remembering it",
+        paragraphs: [
+          "Modern Outlook doesn't really want your password every time it connects. In a healthy Microsoft 365 setup, you sign in once, complete multi-factor authentication if required, and Outlook receives security tokens it can renew quietly in the background. You shouldn't see the raw password prompt again unless something important changes.",
+          "The loop starts when Outlook presents its saved proof and Microsoft 365 — or Windows, or the local Outlook profile — refuses to treat it as valid. Common triggers include a password change, stale Windows credentials, a duplicated work-or-school account registration, MFA or Conditional Access policies that keep interrupting the session, an old mail client that doesn't understand modern authentication, a damaged Outlook profile, or a shared mailbox being added the wrong way.",
+          "That list matters because identical symptoms can have very different fixes. Clearing credentials solves one version. Recreating a profile solves another. Neither fixes a tenant-wide policy problem. So don't start with the most dramatic repair. Start by isolating where the failure lives.",
+        ],
+      },
+      {
+        heading: "Start with tests that don't change anything",
+        paragraphs: [
+          "Open a private browser window and sign in to Outlook on the web. If the browser rejects the password, loops through MFA, or shows an account error, stop working on the Outlook desktop app. The problem is the account or tenant, not the local program. Reset the password once through the proper Microsoft 365 process, then sign in again deliberately instead of guessing six times.",
+          "If webmail works perfectly, compare devices. Does Outlook fail on one laptop only, or for everyone in the company? One device usually means cached credentials, Windows account registration, an outdated app, or a damaged profile. Several people failing together points toward Microsoft 365 settings, licensing, security policy, a migration problem, or service health.",
+          "Collect boring evidence before changing anything: the exact wording on the prompt, whether it appears at startup or hours later, whether it began after a password reset or migration, and whether mobile email still works. Those details feel tedious. They also cut the diagnostic time in half.",
+        ],
+        bullets: [
+          "One person, one computer broken: start locally",
+          "One person broken everywhere: check the account, MFA registration, license, and sign-in logs",
+          "Several people broken at once: check service health, tenant configuration, migration changes, and security policies",
+          "Only a shared mailbox prompts: check how that mailbox was added before touching your own account",
+        ],
+      },
+      {
+        heading: "Clear the cached credentials Windows keeps resurrecting",
+        paragraphs: [
+          "This is the fix I try first when one Windows PC keeps asking after a password change. Close Outlook completely. Open Control Panel, go to User Accounts, then Credential Manager, and choose Windows Credentials. Look for entries mentioning MicrosoftOffice, Outlook, your email address, login.microsoftonline.com, ADAL, or OneAuth. Remove the entries that clearly belong to the affected Microsoft 365 account — not every credential on the machine.",
+          "Restart the computer, open Outlook, and sign in once when prompted. Complete MFA normally. Then don't declare victory after thirty seconds. Watch it for a few hours, because the real loop often returns only after the current token expires or Outlook reconnects in the background.",
+          "Why does this work so often? Windows can preserve old sign-in material even after Outlook technically knows the new password. Outlook then negotiates with a mixture of old and new proof. Removing the stale entries forces a clean authentication instead of letting the operating system resurrect the bad one. Microsoft's own troubleshooting for repeated credential prompts has pointed to cached credentials for years, and it is still the least destructive high-value fix.",
+        ],
+      },
+      {
+        heading: "Check the hidden Windows and Office connections",
+        paragraphs: [
+          "If clearing credentials buys only temporary relief, open Windows Settings and look under Accounts, then Access work or school. A stale or duplicate registration for the same Microsoft 365 account can confuse the newer authentication components Outlook uses. Be careful here: don't disconnect the account if it is the primary account joining the computer to your organization. Remove only an obviously stale duplicate, and if you aren't sure, stop and ask whoever administers the tenant.",
+          "Update Microsoft 365 Apps while you're at it. In classic Outlook, go to File, Office Account, Update Options, and install available updates. Old builds can mishandle modern sign-in flows, and Microsoft doesn't freeze authentication behavior for your convenience. Also check File, Options, Trust Center, Trust Center Settings, Privacy Options, and make sure Office is allowed to connect to Microsoft's online services. Microsoft documents repeated prompts when that connectivity is disabled.",
+          "One more boring check: confirm the computer's date, time, and time zone are correct. Authentication systems are picky about time. A clock drifted far enough can make valid sign-in material look invalid, and nobody suspects the clock because email itself still looks alive.",
+        ],
+      },
+      {
+        heading: "MFA, old Outlook versions, and the end of basic authentication",
+        paragraphs: [
+          "A lot of older advice on this problem is now dangerous because it assumes basic authentication still exists. It doesn't. Microsoft says basic authentication is disabled in all Exchange Online tenants, and modern authentication has been enabled by default there since 2017. In plain English: mail clients that treat Microsoft 365 like a simple username-and-password mailbox are living in the past.",
+          "Modern authentication is what allows MFA, token-based sign-in, and conditional security checks. Outlook 2013 and later can support it, but very old builds, unusual registry configurations, and ancient non-browser apps can still fail. You may see articles recommending app passwords. Be cautious. Microsoft describes app passwords as a workaround for legacy applications that can't handle MFA, and they don't work for accounts required to use modern authentication. In many Microsoft 365 environments they are not the clean fix people hope for — they're a sign the app or workflow needs updating.",
+          "Shared mailboxes create another classic false alarm. A shared mailbox isn't supposed to be signed into directly with its own password. Users get access through permissions on their own accounts. Microsoft even notes that when adding one as an additional account, you may need to choose Sign in with another account and enter your own email address instead of the shared mailbox address. If Outlook asks for the shared mailbox password and nobody knows it, that doesn't mean someone changed it. It usually means the mailbox was added the wrong way.",
+        ],
+      },
+      {
+        heading: "Use a new Outlook profile as a clean test",
+        paragraphs: [
+          "When one installation remains stubborn after credentials and account registrations are cleaned up, I stop repairing the old profile and build a test profile. This applies to classic Outlook for Windows, not the New Outlook app, which doesn't use the same profile system.",
+          "Close Outlook. Open Control Panel, search for Mail, open the Mail applet, choose Show Profiles, and select Add. Give the new profile an obvious name, add the Microsoft 365 account, and let autodiscover configure it. Don't delete the old profile. Set Outlook to prompt for a profile temporarily, open the new one, and watch whether the password loop disappears.",
+          "This test is powerful because it separates Outlook profile corruption from the account itself. If the new profile stays stable, the old profile was carrying broken settings or autodiscover residue. If the loop follows you into a brand-new profile, stop blaming the profile. The problem is probably in Windows identity, the account, tenant policy, or the service. If missing messages are part of the same incident, compare this with our guide to [business email not receiving emails](/resources/business-email-not-receiving-emails) before changing DNS or reinstalling anything.",
+        ],
+      },
+      {
+        heading: "When the problem is inside Microsoft 365, not the computer",
+        paragraphs: [
+          "Some password loops can't be fixed from the keyboard where they appear. If several users are affected, or the trouble began right after a tenant migration, security rollout, or password-policy change, an administrator needs to inspect the Microsoft 365 side. Useful evidence lives in Microsoft Entra sign-in logs, Exchange Online configuration, service health, MFA registration status, licensing, and Conditional Access policies.",
+          "Repeated interrupted sign-ins often mean Outlook isn't failing to authenticate once — it's being re-evaluated again and again. That can be legitimate security behavior, a misconfigured policy, a token problem, or a network/security appliance interfering with the connection. Microsoft also documents a specific migrated or hybrid-server scenario where Outlook doesn't use modern authentication correctly unless the AlwaysUseMSOAuthForAutoDiscover registry value is configured. That is useful knowledge for an administrator, not something I recommend casual users experiment with. Registry mistakes can create bigger problems than the password prompt.",
+          "Microsoft's Support and Recovery Assistant can also run automated checks for Outlook sign-in problems. It won't replace a human diagnosis in a complicated tenant, but it's a sensible step before random registry edits, Office reinstalls, or DNS changes. Random fixes are how a one-hour email problem becomes a weekend outage.",
+        ],
+      },
+      {
+        heading: "How to keep the loop from coming back",
+        paragraphs: [
+          "Prevention is mostly operational discipline. When passwords change, update every device promptly and remove stale cached credentials instead of letting old sessions linger. Keep Outlook and Windows updated. Don't treat shared mailboxes like secret user accounts. Give employees proper permissions and make sure departed staff are disabled in one controlled process rather than half-removed from random devices.",
+          "It also helps to know which platform you actually run and how it is administered. If your business is still deciding between ecosystems, our [Microsoft 365 vs Google Workspace comparison](/resources/microsoft-365-vs-google-workspace-small-business) covers the practical differences beyond the sales pages. If email is already central to your operation, managed support is often cheaper than repeated emergency cleanup because identity, MFA, devices, DNS, and mailbox configuration all influence each other.",
+          "Rather not deal with this yourself? That's reasonable. A repeating password prompt looks small until it interrupts invoices, client replies, and payroll day. Our team handles Microsoft 365 sign-in problems, migrations, MFA, shared mailboxes, and the underlying account hygiene through [business email services](/services/business-email). If you'd like a human to look at the loop before it spreads, [contact us](/contact) and tell us exactly when it started.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Why does Outlook accept my password and then ask again?",
+        answer:
+          "Usually the initial sign-in succeeds, but a renewed token or cached credential is rejected later. That can happen after a password change, when Windows stores stale credentials, when MFA or Conditional Access interrupts the session, or when the Outlook profile contains damaged authentication settings.",
+      },
+      {
+        question: "Will clearing Credential Manager delete my emails?",
+        answer:
+          "No. Credential Manager stores saved sign-in secrets, not your mailbox contents. Removing the relevant Microsoft 365 or Outlook entries forces a fresh sign-in. Your mail remains in Microsoft 365, and Outlook data files are not deleted by that step.",
+      },
+      {
+        question: "Should I disable MFA to stop the password prompts?",
+        answer:
+          "No. MFA may expose a sign-in problem, but it isn't the enemy. Disabling it weakens the account that controls password resets, invoices, client communication, and often the entire business. Fix the authentication conflict instead of removing the protection.",
+      },
+      {
+        question: "Why does Outlook ask for the password to a shared mailbox?",
+        answer:
+          "Shared mailboxes aren't meant to be signed into directly with their own password. Access should come through permissions granted to your user account. When adding one manually, use your own sign-in if Outlook presents the option, or have the administrator correct the mailbox permissions and automapping.",
+      },
+    ],
+    bottomLine:
+      "When Outlook keeps asking for a password, treat it as an authentication conflict, not a typing test. Prove whether webmail works, clear only the stale credentials that belong to the account, check hidden Windows registrations, test a clean classic Outlook profile, and escalate tenant-wide or post-migration loops to someone who can inspect Microsoft 365 properly.",
+    relatedService: {
+      label: "Get Microsoft 365 email help",
+      href: "/services/business-email",
+    },
+  },
+
 ];
